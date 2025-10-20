@@ -1,0 +1,32 @@
+---
+- name: Nginx Deployment on Managed Nodes
+  hosts: ansible_clients
+  become: yes
+  vars:
+    nginx_package: nginx
+    web_content_src: playbooks/index.html
+    web_content_dest: /var/www/html/index.html
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: "{{ nginx_package }}"
+        state: present
+
+    - name: Start and enable nginx service
+      service:
+        name: "{{ nginx_package }}"
+        state: started
+        enabled: yes
+
+    - name: Deploy simple web page
+      copy:
+        src: "{{ web_content_src }}"
+        dest: "{{ web_content_dest }}"
+        owner: www-data
+        group: www-data
+        mode: '0644'

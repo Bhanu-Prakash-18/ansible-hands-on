@@ -1,0 +1,14 @@
+---
+- name: Nginx Deployment on Linux OS
+  hosts: localhost
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx webserver package
+      apt:
+        name: nginx
+        state: present

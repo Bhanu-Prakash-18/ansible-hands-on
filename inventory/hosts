@@ -1,0 +1,6 @@
+[ansible_clients]
+10.0.2.15 ansible_user=testuser ansible_ssh_pass=test123 nginx_port=8080
+
+[webservers:vars]
+nginx_port=8080
+app_env=dev
